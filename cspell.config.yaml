@@ -1,0 +1,11 @@
+version: "0.2"
+ignorePaths: []
+dictionaryDefinitions:
+  - name: frida
+    path: .github/config/frida.dict
+    addWords: true
+dictionaries:
+  - frida
+words: []
+ignoreWords: []
+import: []

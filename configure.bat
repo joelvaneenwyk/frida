@@ -10,6 +10,7 @@ goto :eof
 
 :_start_
 call :set_real_dp0
+if exist "%dp0%\.venv\Scripts\activate.bat" call "%dp0%\.venv\Scripts\activate.bat"
 
 if not exist "%dp0%\releng\meson\meson.py" (
   python "%dp0%\tools\ensure-submodules.py"
