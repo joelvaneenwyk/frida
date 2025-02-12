@@ -15,6 +15,7 @@ POSIX
 releng
 reqext
 setuptools
+srcroot
 subprojects
 taskgated
 tmpl
