@@ -8,7 +8,7 @@ SOURCE_ROOT = Path(__file__).resolve().parent.parent
 UPDATE_FLAGS = ["--init", "--depth", "1"]
 
 
-def main(argv: list[str]):
+def main(argv: list[str]) -> int:
     names = argv[1:]
     if not names:
         names = ["frida-gum", "frida-core"]
@@ -17,7 +17,7 @@ def main(argv: list[str]):
     try:
         releng = SOURCE_ROOT / "releng"
         if not (releng / "meson" / "meson.py").exists():
-            print(f"Fetching releng...", flush=True)
+            print("Fetching releng...", flush=True)
             run(["git", "submodule", "update", *UPDATE_FLAGS, releng.name], cwd=SOURCE_ROOT)
             run(["git", "submodule", "update", *UPDATE_FLAGS], cwd=releng)
 
@@ -31,7 +31,9 @@ def main(argv: list[str]):
             for label, data in [("Output", e.output), ("Stderr", e.stderr)]:
                 if data:
                     print(f"{label}:\n\t| " + "\n\t| ".join(data.strip().split("\n")), file=sys.stderr)
-        sys.exit(1)
+        return 1
+    print("All submodules are up-to-date.", flush=True)
+    return 0
 
 
 def run(argv: list[str], **kwargs) -> subprocess.CompletedProcess:
@@ -39,4 +41,4 @@ def run(argv: list[str], **kwargs) -> subprocess.CompletedProcess:
 
 
 if __name__ == "__main__":
-    main(sys.argv)
+    sys.exit(main(sys.argv))
