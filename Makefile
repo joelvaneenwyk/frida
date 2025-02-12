@@ -9,7 +9,7 @@ all $(MAKECMDGOALS):
 		$(MAKECMDGOALS)
 
 git-submodules:
-	@[ ! -f releng/meson/meson.py ] && $(PYTHON) tools/ensure-submodules.py
+	@[ ! -f ./releng/meson/meson.py ] && $(PYTHON) ./tools/ensure-submodules.py
 -include git-submodules
 
 .PHONY: all $(MAKECMDGOALS)
