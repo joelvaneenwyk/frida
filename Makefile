@@ -1,4 +1,4 @@
-PYTHON ?= $(shell which python3 >/dev/null && echo python3 || echo python)
+PYTHON ?= uv run python
 
 all $(MAKECMDGOALS):
 	@$(PYTHON) \
