@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # This script is copied from https://github.com/llvm/llvm-project/blob/master/lldb/scripts/macos-setup-codesign.sh
+# Modified based on https://github.com/frida/frida#apple-oses
 
 CERT="frida-cert"
 
