@@ -1,10 +1,43 @@
 [project]
 name = "frida-workspace"
 version = "0.0.1"
-requires-python = "< 3.12"
+requires-python = ">=3.10,<3.12"
 
-[tool.rye]
-virtual = true
+[tool.uv]
+managed = true
+package = false
 
-[tool.rye.workspace]
-members = ["subprojects/frida-*", "releng/meson"]
+[tool.uv.pip]
+universal = true
+
+[tool.uv.workspace]
+members = [
+    # "subprojects/frida-core",
+    # "subprojects/frida-go",
+    # "subprojects/frida-gum",
+    # "subprojects/frida-node",
+    # "subprojects/frida-python",
+    # "subprojects/frida-qml",
+    # "subprojects/frida-swift",
+    # "subprojects/frida-tools",
+    # "subprojects/*",
+    # "releng/meson",
+]
+
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = [
+    "build>=1.2.2.post1",
+    "cmake>=3.31.4",
+    "colorama>=0.4.6",
+    "meson>=1.7.0",
+    "ninja>=1.11.1.3",
+    "prompt-toolkit>=3.0.50",
+    "pygments>=2.19.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["subprojects/"]
