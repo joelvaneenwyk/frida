@@ -1,6 +1,7 @@
 authorizationdb
 codesign
 coredata
+dylib
 frida
 Jussi
 keyout
@@ -12,6 +13,7 @@ newkey
 Pakkanen
 pkill
 POSIX
+pycache
 releng
 reqext
 setuptools
@@ -22,4 +24,5 @@ tmpl
 tqdm
 TVOS
 unittests
+venv
 WATCHOS
