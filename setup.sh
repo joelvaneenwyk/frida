@@ -17,7 +17,7 @@ function cleanup {
 
 function create_cert() {
     # Create the certificate template
-    cat <<EOF >$TMPDIR/$CERT.tmpl
+    cat <<EOF >"$TMPDIR/$CERT.tmpl"
 [ req ]
 default_bits       = 2048        # RSA key size
 encrypt_key        = no          # Protect private key
