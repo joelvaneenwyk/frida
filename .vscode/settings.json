@@ -1,4 +1,8 @@
 {
+    "files.associations": {
+        "configure": "shellscript",
+        "BSDmakefile": "makefile"
+    },
     "git.detectSubmodules": true,
     "git.detectSubmodulesLimit": 10,
     "git.ignoredRepositories": []
