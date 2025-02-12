@@ -1,13 +1,15 @@
 #!/bin/sh
 
-[ -z "$PYTHON" ] && PYTHON=$(which python3 >/dev/null && echo python3 || echo python)
+run_python() {
+    uv run python "$@"
+}
 
-cd $(dirname $0)
+cd "$(dirname "$0")" || exit
 srcroot=$(pwd)
-[ ! -f releng/meson/meson.py ] && "$PYTHON" tools/ensure-submodules.py
-cd - >/dev/null
+[ ! -f ./releng/meson/meson.py ] && run_python ./tools/ensure-submodules.py
+cd - >/dev/null || exit
 
-exec "$PYTHON" \
+run_python \
     -c "import sys; sys.path.insert(0, sys.argv[1]); from releng.meson_configure import main; main()" \
     "$srcroot" \
     "$@"
