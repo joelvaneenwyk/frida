@@ -24,7 +24,7 @@ def main(argv: list[str]) -> int:
         for relpath in paths_to_check:
             if not (SOURCE_ROOT / relpath / "meson.build").exists():
                 print(f"Fetching {relpath.name}...", flush=True)
-                run(["git", "submodule", "update", *UPDATE_FLAGS, relpath], cwd=SOURCE_ROOT)
+                run(["git", "submodule", "update", *UPDATE_FLAGS, str(relpath)], cwd=SOURCE_ROOT)
     except Exception as e:
         print(e, file=sys.stderr)
         if isinstance(e, subprocess.CalledProcessError):
